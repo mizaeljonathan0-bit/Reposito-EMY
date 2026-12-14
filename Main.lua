@@ -4,6 +4,12 @@ local Player = Players.LocalPlayer
 if not Player then error("Execute este painel em um ambiente com LocalPlayer.") end
 local PlayerGui = Player:WaitForChild("PlayerGui")
 
+-- Remove a versão anterior para evitar que uma interface antiga fique visível.
+local InterfaceAntiga = PlayerGui:FindFirstChild("ShadowGardenUI")
+if InterfaceAntiga then
+    InterfaceAntiga:Destroy()
+end
+
 local Cores = require(script.Parent.Config.Cores)
 local Painel = require(script.Parent.Panels.Estrutura.Painel)
 local Sidebar = require(script.Parent.Panels.Estrutura.Sidebar)
