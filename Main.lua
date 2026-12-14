@@ -49,6 +49,48 @@ local function Texto(Pagina, Titulo, Descricao)
     Desc.Parent = Pagina
 end
 
+local BannerInicio = Instance.new("Frame")
+BannerInicio.Name = "BannerInicio"
+BannerInicio.Size = UDim2.new(1, -10, 0, 76)
+BannerInicio.BackgroundColor3 = Cores.FundoSecundario
+BannerInicio.BorderSizePixel = 0
+BannerInicio.Parent = Nav.Paginas.Inicio
+Instance.new("UICorner", BannerInicio).CornerRadius = UDim.new(0, 10)
+local BannerBorda = Instance.new("UIStroke", BannerInicio)
+BannerBorda.Color = Cores.Borda
+BannerBorda.Thickness = 1.2
+
+local LogoInicio = Instance.new("ImageLabel")
+LogoInicio.Size = UDim2.fromOffset(58, 58)
+LogoInicio.Position = UDim2.fromOffset(9, 9)
+LogoInicio.BackgroundTransparency = 1
+LogoInicio.Image = "rbxassetid://136767637590825"
+LogoInicio.ScaleType = Enum.ScaleType.Crop
+LogoInicio.Parent = BannerInicio
+Instance.new("UICorner", LogoInicio).CornerRadius = UDim.new(0, 9)
+
+local TituloInicio = Instance.new("TextLabel")
+TituloInicio.Size = UDim2.new(1, -82, 0, 28)
+TituloInicio.Position = UDim2.fromOffset(76, 10)
+TituloInicio.BackgroundTransparency = 1
+TituloInicio.Text = "SHADOW GARDEN"
+TituloInicio.TextColor3 = Cores.Lavanda
+TituloInicio.TextSize = 16
+TituloInicio.Font = Enum.Font.GothamBold
+TituloInicio.TextXAlignment = Enum.TextXAlignment.Left
+TituloInicio.Parent = BannerInicio
+
+local SubtituloInicio = Instance.new("TextLabel")
+SubtituloInicio.Size = UDim2.new(1, -82, 0, 30)
+SubtituloInicio.Position = UDim2.fromOffset(76, 36)
+SubtituloInicio.BackgroundTransparency = 1
+SubtituloInicio.Text = "Seu painel, do seu jeito."
+SubtituloInicio.TextColor3 = Cores.TextoSecundario
+SubtituloInicio.TextSize = 11
+SubtituloInicio.Font = Enum.Font.Gotham
+SubtituloInicio.TextXAlignment = Enum.TextXAlignment.Left
+SubtituloInicio.Parent = BannerInicio
+
 Texto(Nav.Paginas.Inicio, "Bem-vindo", "Este é um painel independente. Adicione suas próprias funções em módulos separados.")
 Texto(Nav.Paginas.Funcoes, "Suas funções", "Use esta página para organizar botões, seletores e recursos dos seus futuros projetos.")
 Texto(Nav.Paginas.Visual, "Personalização", "Ajuste o tamanho do painel na aba Configurações.")
