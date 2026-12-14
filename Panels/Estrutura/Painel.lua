@@ -14,19 +14,17 @@ function Painel.Criar(PlayerGui, Cores)
     Janela.Name = "JanelaPrincipal"
     Janela.AnchorPoint = Vector2.new(0.5, 0.5)
     Janela.Position = UDim2.fromScale(0.5, 0.5)
-    Janela.Size = UDim2.fromScale(0.82, 0.68)
+    Janela.Size = UDim2.new(0.473, 0, 0.632, 0)
     Janela.BackgroundColor3 = Cores.FundoPrincipal
     Janela.BorderSizePixel = 0
     Janela.ClipsDescendants = true
     Janela.Parent = Gui
     Instance.new("UICorner", Janela).CornerRadius = UDim.new(0, 12)
+
     local Stroke = Instance.new("UIStroke", Janela)
     Stroke.Color = Cores.RoxoNeon
-    Stroke.Thickness = 1.5
-
-    local Limite = Instance.new("UISizeConstraint", Janela)
-    Limite.MinSize = Vector2.new(280, 220)
-    Limite.MaxSize = Vector2.new(850, 650)
+    Stroke.Thickness = 2
+    Stroke.Transparency = 0.08
 
     local Barra = Instance.new("Frame")
     Barra.Name = "Cabecalho"
@@ -39,17 +37,20 @@ function Painel.Criar(PlayerGui, Cores)
     local Imagem = Instance.new("ImageLabel")
     Imagem.Name = "ImagemMiniDivas"
     Imagem.Size = UDim2.fromOffset(30, 30)
-    Imagem.Position = UDim2.fromOffset(8, 6)
+    Imagem.Position = UDim2.fromOffset(120, 6)
     Imagem.BackgroundTransparency = 1
     Imagem.Image = "rbxassetid://136767637590825"
     Imagem.ScaleType = Enum.ScaleType.Crop
     Imagem.Parent = Barra
-    Instance.new("UICorner", Imagem).CornerRadius = UDim.new(0, 8)
+    Instance.new("UICorner", Imagem).CornerRadius = UDim.new(1, 0)
+    local ImagemBorda = Instance.new("UIStroke", Imagem)
+    ImagemBorda.Color = Cores.Destaque
+    ImagemBorda.Thickness = 1.4
 
     local Titulo = Instance.new("TextLabel")
     Titulo.Name = "Titulo"
-    Titulo.Size = UDim2.new(1, -104, 1, 0)
-    Titulo.Position = UDim2.fromOffset(46, 0)
+    Titulo.Size = UDim2.new(1, -190, 1, 0)
+    Titulo.Position = UDim2.fromOffset(158, 0)
     Titulo.BackgroundTransparency = 1
     Titulo.Text = "SHADOW GARDEN"
     Titulo.TextColor3 = Cores.Lavanda
