@@ -35,6 +35,19 @@ function Minimizar.Criar(ScreenGui, Janela, Cores)
     local InicioBotao
     local FoiArrastado = false
 
+    local function Mover(Input)
+        if not Arrastando then return end
+        local Delta = Input.Position - InicioToque
+        if Delta.Magnitude > 6 then FoiArrastado = true end
+        local Camera = workspace.CurrentCamera
+        if not Camera then return end
+        local Tela = Camera.ViewportSize
+        local Tamanho = Restaurar.AbsoluteSize
+        local X = math.clamp(InicioBotao.X + Delta.X, 0, math.max(0, Tela.X - Tamanho.X))
+        local Y = math.clamp(InicioBotao.Y + Delta.Y, 0, math.max(0, Tela.Y - Tamanho.Y))
+        Restaurar.Position = UDim2.fromOffset(X, Y + Tamanho.Y / 2)
+    end
+
     Restaurar.InputBegan:Connect(function(Input)
         if Input.UserInputType == Enum.UserInputType.MouseButton1
         or Input.UserInputType == Enum.UserInputType.Touch then
@@ -47,18 +60,13 @@ function Minimizar.Criar(ScreenGui, Janela, Cores)
     end)
 
     UserInputService.InputChanged:Connect(function(Input)
-        if not Arrastando then return end
-        if Input.UserInputType ~= Enum.UserInputType.MouseMovement
-        and Input.UserInputType ~= Enum.UserInputType.Touch then return end
+        if Input.UserInputType == Enum.UserInputType.MouseMovement then
+            Mover(Input)
+        end
+    end)
 
-        local Delta = Input.Position - InicioToque
-        if Delta.Magnitude > 6 then FoiArrastado = true end
-
-        local Tela = workspace.CurrentCamera.ViewportSize
-        local Tamanho = Restaurar.AbsoluteSize
-        local X = math.clamp(InicioBotao.X + Delta.X, 0, math.max(0, Tela.X - Tamanho.X))
-        local Y = math.clamp(InicioBotao.Y + Delta.Y, 0, math.max(0, Tela.Y - Tamanho.Y))
-        Restaurar.Position = UDim2.fromOffset(X, Y + Tamanho.Y / 2)
+    UserInputService.TouchMoved:Connect(function(Input)
+        if Input == EntradaAtiva then Mover(Input) end
     end)
 
     UserInputService.InputEnded:Connect(function(Input)
