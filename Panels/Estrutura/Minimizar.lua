@@ -8,26 +8,42 @@ function Minimizar.Criar(ScreenGui, Janela, Cores)
     Botao.Size = UDim2.fromOffset(34, 30)
     Botao.Position = UDim2.new(1, -40, 0, 6)
     Botao.BackgroundColor3 = Cores.RoxoEscuro
+    Botao.BorderSizePixel = 0
     Botao.Text = "—"
     Botao.TextColor3 = Cores.TextoPrincipal
     Botao.TextSize = 18
     Botao.Parent = Janela:FindFirstChild("Cabecalho")
-    Instance.new("UICorner", Botao).CornerRadius = UDim.new(0, 7)
+    Instance.new("UICorner", Botao).CornerRadius = UDim.new(0, 8)
+    local BotaoBorda = Instance.new("UIStroke", Botao)
+    BotaoBorda.Color = Cores.Destaque
+    BotaoBorda.Thickness = 1
 
     local Restaurar = Instance.new("TextButton")
     Restaurar.Name = "RestaurarPainel"
-    Restaurar.Size = UDim2.fromOffset(48, 48)
+    Restaurar.Size = UDim2.fromOffset(46, 46)
     Restaurar.AnchorPoint = Vector2.new(0, 0.5)
     Restaurar.Position = UDim2.new(0, 12, 0.5, 0)
-    Restaurar.BackgroundColor3 = Cores.RoxoEscuro
-    Restaurar.Text = "SG"
-    Restaurar.TextColor3 = Cores.TextoPrincipal
-    Restaurar.Font = Enum.Font.GothamBold
-    Restaurar.TextSize = 13
+    Restaurar.BackgroundColor3 = Cores.FundoSecundario
+    Restaurar.BorderSizePixel = 0
+    Restaurar.Text = ""
     Restaurar.Visible = false
     Restaurar.Active = true
     Restaurar.Parent = ScreenGui
     Instance.new("UICorner", Restaurar).CornerRadius = UDim.new(1, 0)
+
+    local Borda = Instance.new("UIStroke", Restaurar)
+    Borda.Color = Cores.RoxoNeon
+    Borda.Thickness = 2
+
+    local Imagem = Instance.new("ImageLabel")
+    Imagem.Name = "IconeRestaurar"
+    Imagem.Size = UDim2.new(1, -8, 1, -8)
+    Imagem.Position = UDim2.fromOffset(4, 4)
+    Imagem.BackgroundTransparency = 1
+    Imagem.Image = "rbxassetid://136767637590825"
+    Imagem.ScaleType = Enum.ScaleType.Crop
+    Imagem.Parent = Restaurar
+    Instance.new("UICorner", Imagem).CornerRadius = UDim.new(1, 0)
 
     local Arrastando = false
     local EntradaAtiva
