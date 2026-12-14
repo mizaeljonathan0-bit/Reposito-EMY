@@ -10,16 +10,16 @@ if InterfaceAntiga then
     InterfaceAntiga:Destroy()
 end
 
-local Cores = require(script.Parent.Config.Cores)
-local Painel = require(script.Parent.Panels.Estrutura.Painel)
-local Sidebar = require(script.Parent.Panels.Estrutura.Sidebar)
-local CriadorBotoes = require(script.Parent.Panels.Componentes.Botoes)
-local Minimizar = require(script.Parent.Panels.Estrutura.Minimizar)
-local Navegacao = require(script.Parent.Sistemas.Navegacao)
-local Configuracoes = require(script.Parent.Sistemas.Configuracoes)
-local Notificacoes = require(script.Parent.Sistemas.Notificacoes)
-local Entrada = require(script.Parent.Animacoes.Entrada)
-local Transicoes = require(script.Parent.Animacoes.Transicoes)
+local Cores = require("Config/Cores")
+local Painel = require("Panels/Estrutura/Painel")
+local Sidebar = require("Panels/Estrutura/Sidebar")
+local CriadorBotoes = require("Panels/Componentes/Botoes")
+local Minimizar = require("Panels/Estrutura/Minimizar")
+local Navegacao = require("Sistemas/Navegacao")
+local Configuracoes = require("Sistemas/Configuracoes")
+local Notificacoes = require("Sistemas/Notificacoes")
+local Entrada = require("Animacoes/Entrada")
+local Transicoes = require("Animacoes/Transicoes")
 
 local Interface = Painel.Criar(PlayerGui, Cores)
 local Janela = Interface.Janela
