@@ -32,10 +32,20 @@ function Painel.Criar(PlayerGui, Cores)
     Barra.BorderSizePixel = 0
     Barra.Parent = Janela
 
+    local Imagem = Instance.new("ImageLabel")
+    Imagem.Name = "ImagemMiniDivas"
+    Imagem.Size = UDim2.fromOffset(30, 30)
+    Imagem.Position = UDim2.fromOffset(8, 6)
+    Imagem.BackgroundTransparency = 1
+    Imagem.Image = "rbxassetid://136767637590825"
+    Imagem.ScaleType = Enum.ScaleType.Crop
+    Imagem.Parent = Barra
+    Instance.new("UICorner", Imagem).CornerRadius = UDim.new(0, 8)
+
     local Titulo = Instance.new("TextLabel")
     Titulo.Name = "Titulo"
-    Titulo.Size = UDim2.new(1, -20, 1, 0)
-    Titulo.Position = UDim2.fromOffset(12, 0)
+    Titulo.Size = UDim2.new(1, -64, 1, 0)
+    Titulo.Position = UDim2.fromOffset(46, 0)
     Titulo.BackgroundTransparency = 1
     Titulo.Text = "SHADOW GARDEN"
     Titulo.TextColor3 = Cores.Lavanda
