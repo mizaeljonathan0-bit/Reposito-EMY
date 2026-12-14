@@ -1,13 +1,13 @@
 local Cores = {
-    FundoPrincipal = Color3.fromRGB(9, 9, 11),
-    FundoSecundario = Color3.fromRGB(15, 15, 20),
-    FundoPainel = Color3.fromRGB(18, 18, 25),
-    RoxoNeon = Color3.fromRGB(168, 85, 247),
-    RoxoEscuro = Color3.fromRGB(107, 33, 168),
-    Lavanda = Color3.fromRGB(233, 213, 255),
+    FundoPrincipal = Color3.fromRGB(13, 9, 14),
+    FundoSecundario = Color3.fromRGB(29, 14, 24),
+    FundoPainel = Color3.fromRGB(42, 19, 34),
+    RoxoNeon = Color3.fromRGB(255, 92, 168), -- Rosa principal
+    RoxoEscuro = Color3.fromRGB(190, 45, 112), -- Rosa escuro
+    Lavanda = Color3.fromRGB(255, 190, 220), -- Rosa claro
     TextoPrincipal = Color3.fromRGB(255, 255, 255),
-    TextoSecundario = Color3.fromRGB(170, 170, 180),
-    Borda = Color3.fromRGB(90, 35, 130),
-    Destaque = Color3.fromRGB(190, 100, 255)
+    TextoSecundario = Color3.fromRGB(205, 170, 190),
+    Borda = Color3.fromRGB(130, 45, 90),
+    Destaque = Color3.fromRGB(255, 130, 190)
 }
 return Cores
