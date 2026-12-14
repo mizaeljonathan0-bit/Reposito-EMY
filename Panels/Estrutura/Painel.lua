@@ -1,5 +1,8 @@
 local Painel = {}
+
 function Painel.Criar(PlayerGui, Cores)
+    local UserInputService = game:GetService("UserInputService")
+
     local Gui = Instance.new("ScreenGui")
     Gui.Name = "ShadowGardenUI"
     Gui.ResetOnSpawn = false
@@ -11,7 +14,6 @@ function Painel.Criar(PlayerGui, Cores)
     Janela.Name = "JanelaPrincipal"
     Janela.AnchorPoint = Vector2.new(0.5, 0.5)
     Janela.Position = UDim2.fromScale(0.5, 0.5)
-    Janela.Size = UDim2.fromScale(0.82, 0.68)
     Janela.BackgroundColor3 = Cores.FundoPrincipal
     Janela.BorderSizePixel = 0
     Janela.ClipsDescendants = true
@@ -21,15 +23,39 @@ function Painel.Criar(PlayerGui, Cores)
     Stroke.Color = Cores.RoxoNeon
     Stroke.Thickness = 1.5
 
-    local Limite = Instance.new("UISizeConstraint", Janela)
-    Limite.MinSize = Vector2.new(280, 220)
-    Limite.MaxSize = Vector2.new(850, 650)
+    -- Mesmo padrão compacto do SHADOW GARDEN original.
+    local function AtualizarTamanho()
+        local Camera = workspace.CurrentCamera
+        if not Camera then return end
+        local Tela = Camera.ViewportSize
+        local Largura, Altura
+
+        if Tela.X > Tela.Y then
+            Largura = math.min(Tela.X * 0.46, 760)
+            Altura = math.min(Tela.Y * 0.68, 500)
+        else
+            Largura = Tela.X * 0.86
+            Altura = Tela.Y * 0.64
+        end
+
+        Janela.Size = UDim2.fromOffset(math.floor(Largura), math.floor(Altura))
+        if Janela.AnchorPoint == Vector2.new(0.5, 0.5) then
+            Janela.Position = UDim2.fromScale(0.5, 0.5)
+        end
+    end
+
+    AtualizarTamanho()
+    local Camera = workspace.CurrentCamera
+    if Camera then
+        Camera:GetPropertyChangedSignal("ViewportSize"):Connect(AtualizarTamanho)
+    end
 
     local Barra = Instance.new("Frame")
     Barra.Name = "Cabecalho"
     Barra.Size = UDim2.new(1, 0, 0, 42)
     Barra.BackgroundColor3 = Cores.FundoSecundario
     Barra.BorderSizePixel = 0
+    Barra.Active = true
     Barra.Parent = Janela
 
     local Imagem = Instance.new("ImageLabel")
@@ -44,7 +70,7 @@ function Painel.Criar(PlayerGui, Cores)
 
     local Titulo = Instance.new("TextLabel")
     Titulo.Name = "Titulo"
-    Titulo.Size = UDim2.new(1, -64, 1, 0)
+    Titulo.Size = UDim2.new(1, -104, 1, 0)
     Titulo.Position = UDim2.fromOffset(46, 0)
     Titulo.BackgroundTransparency = 1
     Titulo.Text = "SHADOW GARDEN"
@@ -61,6 +87,47 @@ function Painel.Criar(PlayerGui, Cores)
     Conteudo.BackgroundTransparency = 1
     Conteudo.Parent = Janela
 
+    -- Arrastar o painel pelo cabeçalho, com mouse ou toque.
+    local Arrastando = false
+    local EntradaAtiva
+    local InicioToque
+    local InicioJanela
+
+    Barra.InputBegan:Connect(function(Input)
+        if Input.UserInputType == Enum.UserInputType.MouseButton1
+        or Input.UserInputType == Enum.UserInputType.Touch then
+            Arrastando = true
+            EntradaAtiva = Input
+            InicioToque = Input.Position
+            InicioJanela = Janela.AbsolutePosition
+            Janela.AnchorPoint = Vector2.new(0, 0)
+            Janela.Position = UDim2.fromOffset(InicioJanela.X, InicioJanela.Y)
+        end
+    end)
+
+    UserInputService.InputChanged:Connect(function(Input)
+        if not Arrastando then return end
+        if Input.UserInputType ~= Enum.UserInputType.MouseMovement
+        and Input.UserInputType ~= Enum.UserInputType.Touch then return end
+
+        local Delta = Input.Position - InicioToque
+        local Tela = workspace.CurrentCamera.ViewportSize
+        local Tamanho = Janela.AbsoluteSize
+        local X = math.clamp(InicioJanela.X + Delta.X, 0, math.max(0, Tela.X - Tamanho.X))
+        local Y = math.clamp(InicioJanela.Y + Delta.Y, 0, math.max(0, Tela.Y - Tamanho.Y))
+        Janela.Position = UDim2.fromOffset(X, Y)
+    end)
+
+    UserInputService.InputEnded:Connect(function(Input)
+        if Arrastando and (Input == EntradaAtiva
+        or Input.UserInputType == Enum.UserInputType.MouseButton1
+        or Input.UserInputType == Enum.UserInputType.Touch) then
+            Arrastando = false
+            EntradaAtiva = nil
+        end
+    end)
+
     return {ScreenGui = Gui, Janela = Janela, Cabecalho = Barra, Conteudo = Conteudo}
 end
+
 return Painel
