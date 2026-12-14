@@ -107,16 +107,16 @@ return (function(oldRequire, ...)
     load = function()
       return (function(...)
         local Cores = {
-            FundoPrincipal = Color3.fromRGB(13, 9, 14),
-            FundoSecundario = Color3.fromRGB(29, 14, 24),
-            FundoPainel = Color3.fromRGB(42, 19, 34),
-            RoxoNeon = Color3.fromRGB(255, 92, 168), -- Rosa principal
-            RoxoEscuro = Color3.fromRGB(190, 45, 112), -- Rosa escuro
-            Lavanda = Color3.fromRGB(255, 190, 220), -- Rosa claro
-            TextoPrincipal = Color3.fromRGB(255, 255, 255),
-            TextoSecundario = Color3.fromRGB(205, 170, 190),
-            Borda = Color3.fromRGB(130, 45, 90),
-            Destaque = Color3.fromRGB(255, 130, 190)
+            FundoPrincipal = Color3.fromRGB(16, 12, 20),
+            FundoSecundario = Color3.fromRGB(31, 21, 35),
+            FundoPainel = Color3.fromRGB(43, 28, 48),
+            RoxoNeon = Color3.fromRGB(235, 75, 145),
+            RoxoEscuro = Color3.fromRGB(155, 42, 98),
+            Lavanda = Color3.fromRGB(255, 205, 230),
+            TextoPrincipal = Color3.fromRGB(255, 248, 252),
+            TextoSecundario = Color3.fromRGB(205, 180, 198),
+            Borda = Color3.fromRGB(112, 61, 94),
+            Destaque = Color3.fromRGB(255, 125, 185)
         }
         return Cores
 
@@ -180,6 +180,48 @@ return (function(oldRequire, ...)
             Desc.Parent = Pagina
         end
 
+        local BannerInicio = Instance.new("Frame")
+        BannerInicio.Name = "BannerInicio"
+        BannerInicio.Size = UDim2.new(1, -10, 0, 76)
+        BannerInicio.BackgroundColor3 = Cores.FundoSecundario
+        BannerInicio.BorderSizePixel = 0
+        BannerInicio.Parent = Nav.Paginas.Inicio
+        Instance.new("UICorner", BannerInicio).CornerRadius = UDim.new(0, 10)
+        local BannerBorda = Instance.new("UIStroke", BannerInicio)
+        BannerBorda.Color = Cores.Borda
+        BannerBorda.Thickness = 1.2
+
+        local LogoInicio = Instance.new("ImageLabel")
+        LogoInicio.Size = UDim2.fromOffset(58, 58)
+        LogoInicio.Position = UDim2.fromOffset(9, 9)
+        LogoInicio.BackgroundTransparency = 1
+        LogoInicio.Image = "rbxassetid://136767637590825"
+        LogoInicio.ScaleType = Enum.ScaleType.Crop
+        LogoInicio.Parent = BannerInicio
+        Instance.new("UICorner", LogoInicio).CornerRadius = UDim.new(0, 9)
+
+        local TituloInicio = Instance.new("TextLabel")
+        TituloInicio.Size = UDim2.new(1, -82, 0, 28)
+        TituloInicio.Position = UDim2.fromOffset(76, 10)
+        TituloInicio.BackgroundTransparency = 1
+        TituloInicio.Text = "SHADOW GARDEN"
+        TituloInicio.TextColor3 = Cores.Lavanda
+        TituloInicio.TextSize = 16
+        TituloInicio.Font = Enum.Font.GothamBold
+        TituloInicio.TextXAlignment = Enum.TextXAlignment.Left
+        TituloInicio.Parent = BannerInicio
+
+        local SubtituloInicio = Instance.new("TextLabel")
+        SubtituloInicio.Size = UDim2.new(1, -82, 0, 30)
+        SubtituloInicio.Position = UDim2.fromOffset(76, 36)
+        SubtituloInicio.BackgroundTransparency = 1
+        SubtituloInicio.Text = "Seu painel, do seu jeito."
+        SubtituloInicio.TextColor3 = Cores.TextoSecundario
+        SubtituloInicio.TextSize = 11
+        SubtituloInicio.Font = Enum.Font.Gotham
+        SubtituloInicio.TextXAlignment = Enum.TextXAlignment.Left
+        SubtituloInicio.Parent = BannerInicio
+
         Texto(Nav.Paginas.Inicio, "Bem-vindo", "Este é um painel independente. Adicione suas próprias funções em módulos separados.")
         Texto(Nav.Paginas.Funcoes, "Suas funções", "Use esta página para organizar botões, seletores e recursos dos seus futuros projetos.")
         Texto(Nav.Paginas.Visual, "Personalização", "Ajuste o tamanho do painel na aba Configurações.")
@@ -231,7 +273,11 @@ return (function(oldRequire, ...)
                 Botao.Font = Enum.Font.GothamSemibold
                 Botao.LayoutOrder = Ordem
                 Botao.Parent = Lista
-                Instance.new("UICorner", Botao).CornerRadius = UDim.new(0, 7)
+                Instance.new("UICorner", Botao).CornerRadius = UDim.new(0, 8)
+                local Borda = Instance.new("UIStroke", Botao)
+                Borda.Color = Cores.Borda
+                Borda.Thickness = 1
+                Borda.Transparency = 0.18
                 Botao.Activated:Connect(function()
                     if Callback then Callback(Nome) end
                     Sistema.Selecionar(Nome)
@@ -244,6 +290,11 @@ return (function(oldRequire, ...)
                     local Ativo = Chave == Nome
                     Item.BackgroundColor3 = Ativo and Cores.RoxoEscuro or Cores.FundoPainel
                     Item.TextColor3 = Ativo and Cores.Lavanda or Cores.TextoSecundario
+                    local Borda = Item:FindFirstChildOfClass("UIStroke")
+                    if Borda then
+                        Borda.Color = Ativo and Cores.Destaque or Cores.Borda
+                        Borda.Thickness = Ativo and 1.5 or 1
+                    end
                 end
             end
             function Sistema.GetSelecionado() return Selecionado end
@@ -302,26 +353,42 @@ return (function(oldRequire, ...)
             Botao.Size = UDim2.fromOffset(34, 30)
             Botao.Position = UDim2.new(1, -40, 0, 6)
             Botao.BackgroundColor3 = Cores.RoxoEscuro
+            Botao.BorderSizePixel = 0
             Botao.Text = "—"
             Botao.TextColor3 = Cores.TextoPrincipal
             Botao.TextSize = 18
             Botao.Parent = Janela:FindFirstChild("Cabecalho")
-            Instance.new("UICorner", Botao).CornerRadius = UDim.new(0, 7)
+            Instance.new("UICorner", Botao).CornerRadius = UDim.new(0, 8)
+            local BotaoBorda = Instance.new("UIStroke", Botao)
+            BotaoBorda.Color = Cores.Destaque
+            BotaoBorda.Thickness = 1
 
             local Restaurar = Instance.new("TextButton")
             Restaurar.Name = "RestaurarPainel"
-            Restaurar.Size = UDim2.fromOffset(48, 48)
+            Restaurar.Size = UDim2.fromOffset(46, 46)
             Restaurar.AnchorPoint = Vector2.new(0, 0.5)
             Restaurar.Position = UDim2.new(0, 12, 0.5, 0)
-            Restaurar.BackgroundColor3 = Cores.RoxoEscuro
-            Restaurar.Text = "SG"
-            Restaurar.TextColor3 = Cores.TextoPrincipal
-            Restaurar.Font = Enum.Font.GothamBold
-            Restaurar.TextSize = 13
+            Restaurar.BackgroundColor3 = Cores.FundoSecundario
+            Restaurar.BorderSizePixel = 0
+            Restaurar.Text = ""
             Restaurar.Visible = false
             Restaurar.Active = true
             Restaurar.Parent = ScreenGui
             Instance.new("UICorner", Restaurar).CornerRadius = UDim.new(1, 0)
+
+            local Borda = Instance.new("UIStroke", Restaurar)
+            Borda.Color = Cores.RoxoNeon
+            Borda.Thickness = 2
+
+            local Imagem = Instance.new("ImageLabel")
+            Imagem.Name = "IconeRestaurar"
+            Imagem.Size = UDim2.new(1, -8, 1, -8)
+            Imagem.Position = UDim2.fromOffset(4, 4)
+            Imagem.BackgroundTransparency = 1
+            Imagem.Image = "rbxassetid://136767637590825"
+            Imagem.ScaleType = Enum.ScaleType.Crop
+            Imagem.Parent = Restaurar
+            Instance.new("UICorner", Imagem).CornerRadius = UDim.new(1, 0)
 
             local Arrastando = false
             local EntradaAtiva
@@ -416,19 +483,17 @@ return (function(oldRequire, ...)
             Janela.Name = "JanelaPrincipal"
             Janela.AnchorPoint = Vector2.new(0.5, 0.5)
             Janela.Position = UDim2.fromScale(0.5, 0.5)
-            Janela.Size = UDim2.fromScale(0.82, 0.68)
+            Janela.Size = UDim2.new(0.473, 0, 0.632, 0)
             Janela.BackgroundColor3 = Cores.FundoPrincipal
             Janela.BorderSizePixel = 0
             Janela.ClipsDescendants = true
             Janela.Parent = Gui
             Instance.new("UICorner", Janela).CornerRadius = UDim.new(0, 12)
+
             local Stroke = Instance.new("UIStroke", Janela)
             Stroke.Color = Cores.RoxoNeon
-            Stroke.Thickness = 1.5
-
-            local Limite = Instance.new("UISizeConstraint", Janela)
-            Limite.MinSize = Vector2.new(280, 220)
-            Limite.MaxSize = Vector2.new(850, 650)
+            Stroke.Thickness = 2
+            Stroke.Transparency = 0.08
 
             local Barra = Instance.new("Frame")
             Barra.Name = "Cabecalho"
@@ -441,17 +506,20 @@ return (function(oldRequire, ...)
             local Imagem = Instance.new("ImageLabel")
             Imagem.Name = "ImagemMiniDivas"
             Imagem.Size = UDim2.fromOffset(30, 30)
-            Imagem.Position = UDim2.fromOffset(8, 6)
+            Imagem.Position = UDim2.fromOffset(120, 6)
             Imagem.BackgroundTransparency = 1
             Imagem.Image = "rbxassetid://136767637590825"
             Imagem.ScaleType = Enum.ScaleType.Crop
             Imagem.Parent = Barra
-            Instance.new("UICorner", Imagem).CornerRadius = UDim.new(0, 8)
+            Instance.new("UICorner", Imagem).CornerRadius = UDim.new(1, 0)
+            local ImagemBorda = Instance.new("UIStroke", Imagem)
+            ImagemBorda.Color = Cores.Destaque
+            ImagemBorda.Thickness = 1.4
 
             local Titulo = Instance.new("TextLabel")
             Titulo.Name = "Titulo"
-            Titulo.Size = UDim2.new(1, -104, 1, 0)
-            Titulo.Position = UDim2.fromOffset(46, 0)
+            Titulo.Size = UDim2.new(1, -190, 1, 0)
+            Titulo.Position = UDim2.fromOffset(158, 0)
             Titulo.BackgroundTransparency = 1
             Titulo.Text = "SHADOW GARDEN"
             Titulo.TextColor3 = Cores.Lavanda
