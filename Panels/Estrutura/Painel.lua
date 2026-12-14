@@ -14,6 +14,7 @@ function Painel.Criar(PlayerGui, Cores)
     Janela.Name = "JanelaPrincipal"
     Janela.AnchorPoint = Vector2.new(0.5, 0.5)
     Janela.Position = UDim2.fromScale(0.5, 0.5)
+    Janela.Size = UDim2.fromScale(0.82, 0.68)
     Janela.BackgroundColor3 = Cores.FundoPrincipal
     Janela.BorderSizePixel = 0
     Janela.ClipsDescendants = true
@@ -23,32 +24,9 @@ function Painel.Criar(PlayerGui, Cores)
     Stroke.Color = Cores.RoxoNeon
     Stroke.Thickness = 1.5
 
-    -- Mesmo padrão compacto do SHADOW GARDEN original.
-    local function AtualizarTamanho()
-        local Camera = workspace.CurrentCamera
-        if not Camera then return end
-        local Tela = Camera.ViewportSize
-        local Largura, Altura
-
-        if Tela.X > Tela.Y then
-            Largura = math.min(Tela.X * 0.46, 760)
-            Altura = math.min(Tela.Y * 0.68, 500)
-        else
-            Largura = Tela.X * 0.86
-            Altura = Tela.Y * 0.64
-        end
-
-        Janela.Size = UDim2.fromOffset(math.floor(Largura), math.floor(Altura))
-        if Janela.AnchorPoint == Vector2.new(0.5, 0.5) then
-            Janela.Position = UDim2.fromScale(0.5, 0.5)
-        end
-    end
-
-    AtualizarTamanho()
-    local Camera = workspace.CurrentCamera
-    if Camera then
-        Camera:GetPropertyChangedSignal("ViewportSize"):Connect(AtualizarTamanho)
-    end
+    local Limite = Instance.new("UISizeConstraint", Janela)
+    Limite.MinSize = Vector2.new(280, 220)
+    Limite.MaxSize = Vector2.new(850, 650)
 
     local Barra = Instance.new("Frame")
     Barra.Name = "Cabecalho"
@@ -87,11 +65,20 @@ function Painel.Criar(PlayerGui, Cores)
     Conteudo.BackgroundTransparency = 1
     Conteudo.Parent = Janela
 
-    -- Arrastar o painel pelo cabeçalho, com mouse ou toque.
     local Arrastando = false
     local EntradaAtiva
     local InicioToque
     local InicioJanela
+
+    local function Mover(Input)
+        if not Arrastando then return end
+        local Delta = Input.Position - InicioToque
+        local Tela = workspace.CurrentCamera.ViewportSize
+        local Tamanho = Janela.AbsoluteSize
+        local X = math.clamp(InicioJanela.X + Delta.X, 0, math.max(0, Tela.X - Tamanho.X))
+        local Y = math.clamp(InicioJanela.Y + Delta.Y, 0, math.max(0, Tela.Y - Tamanho.Y))
+        Janela.Position = UDim2.fromOffset(X, Y)
+    end
 
     Barra.InputBegan:Connect(function(Input)
         if Input.UserInputType == Enum.UserInputType.MouseButton1
@@ -106,16 +93,13 @@ function Painel.Criar(PlayerGui, Cores)
     end)
 
     UserInputService.InputChanged:Connect(function(Input)
-        if not Arrastando then return end
-        if Input.UserInputType ~= Enum.UserInputType.MouseMovement
-        and Input.UserInputType ~= Enum.UserInputType.Touch then return end
+        if Input.UserInputType == Enum.UserInputType.MouseMovement then
+            Mover(Input)
+        end
+    end)
 
-        local Delta = Input.Position - InicioToque
-        local Tela = workspace.CurrentCamera.ViewportSize
-        local Tamanho = Janela.AbsoluteSize
-        local X = math.clamp(InicioJanela.X + Delta.X, 0, math.max(0, Tela.X - Tamanho.X))
-        local Y = math.clamp(InicioJanela.Y + Delta.Y, 0, math.max(0, Tela.Y - Tamanho.Y))
-        Janela.Position = UDim2.fromOffset(X, Y)
+    UserInputService.TouchMoved:Connect(function(Input)
+        if Input == EntradaAtiva then Mover(Input) end
     end)
 
     UserInputService.InputEnded:Connect(function(Input)
