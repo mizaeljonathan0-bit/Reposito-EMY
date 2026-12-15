@@ -19,6 +19,7 @@ local Navegacao = require("Sistemas/Navegacao")
 local Configuracoes = require("Sistemas/Configuracoes")
 local Voar = require("Scripts/Voar")
 local Parede = require("Scripts/Parede")
+local Teleporte = require("Scripts/Teleporte")
 local Notificacoes = require("Sistemas/Notificacoes")
 local Entrada = require("Animacoes/Entrada")
 local Transicoes = require("Animacoes/Transicoes")
@@ -100,6 +101,7 @@ Texto(Nav.Paginas.Configuracoes, "Configurações", "Personalize a aparência da
 Configuracoes.Criar(Nav.Paginas.Configuracoes, Cores, Janela)
 Voar.Criar(Nav.Paginas.Funcoes, Cores)
 Parede.Criar(Nav.Paginas.Funcoes, Cores)
+Teleporte.Criar(Nav.Paginas.Funcoes, Cores)
 
 local EmTransicao = false
 local function Trocar(Nome)
